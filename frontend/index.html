@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus — Modern Social Platform</title>
+  <meta name="description" content="Connect, share, and discover real-time moments on Nexus social platform.">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="ambient-glow">
+    <div class="glow-blob glow-1"></div>
+    <div class="glow-blob glow-2"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Left Navigation Sidebar -->
+    <aside class="left-sidebar">
+      <div>
+        <a href="index.html" class="brand-logo">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <span class="brand-name">Nexus</span>
+        </a>
+
+        <ul class="nav-links">
+          <li class="nav-item active">
+            <a href="index.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="explore.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>Explore</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-profile-link" onclick="if(!Auth.isAuthenticated()){window.location.href='login.html';return false;}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="javascript:void(0)" onclick="UI.toggleTheme()" class="theme-toggle-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <span>Switch Theme</span>
+            </a>
+          </li>
+        </ul>
+
+        <button class="btn-create-post-nav" onclick="if(!Auth.isAuthenticated()){window.location.href='login.html';}else{UI.openModal('create-post-modal');}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Create Post</span>
+        </button>
+      </div>
+
+      <!-- User Profile Badge / Menu -->
+      <div id="sidebar-user-badge" class="user-menu-badge">
+        <!-- Rendered by Auth.initNavbarUser() -->
+      </div>
+    </aside>
+
+    <!-- Main Feed Center Column -->
+    <main class="main-content">
+      <!-- Sticky Header -->
+      <header class="main-header">
+        <h1>Home</h1>
+        <div class="feed-tabs">
+          <button class="feed-tab active" data-tab="all" onclick="Feed.switchTab('all')">For You</button>
+          <button class="feed-tab" data-tab="following" onclick="Feed.switchTab('following')">Following</button>
+        </div>
+      </header>
+
+      <!-- Instagram-Style Stories Tray -->
+      <section class="stories-tray" id="stories-tray">
+        <!-- Rendered dynamically by Stories.init() -->
+      </section>
+
+      <!-- Post Creation Box -->
+      <section class="create-post-card">
+        <form onsubmit="Feed.handleCreatePost(event)">
+          <div class="create-post-input-row">
+            <div id="compose-user-avatar">
+              <div class="avatar avatar-md">?</div>
+            </div>
+            <textarea id="create-post-text" class="create-post-textarea" placeholder="What's happening in your world?" rows="3"></textarea>
+          </div>
+
+          <!-- Media Preview (Image or Video) -->
+          <div class="post-media-preview-box" id="post-media-preview">
+            <img id="post-preview-img" src="" alt="Selected image" style="display: none;">
+            <video id="post-preview-vid" src="" controls playsinline style="display: none;"></video>
+            <button type="button" class="btn-remove-media" onclick="Feed.clearPostImage()" title="Remove media">✕</button>
+          </div>
+
+          <div class="create-post-actions">
+            <div style="display: flex; gap: 8px;">
+              <label class="media-attach-btn" title="Add photo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>Image</span>
+                <input type="file" id="post-image-input" accept="image/*" style="display: none;">
+              </label>
+
+              <label class="media-attach-btn" title="Add video">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                <span>Video</span>
+                <input type="file" id="post-video-input" accept="video/mp4,video/webm,video/ogg,video/quicktime" style="display: none;">
+              </label>
+            </div>
+
+            <button type="submit" id="btn-submit-post" class="btn btn-primary btn-sm">Post</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Feed Posts Stream -->
+      <div id="feed-posts-container">
+        <!-- Rendered by Feed.loadFeed() -->
+      </div>
+
+      <!-- Load More Button -->
+      <div style="text-align: center; margin-top: 20px;">
+        <button id="btn-load-more" class="btn btn-secondary" onclick="Feed.loadMore()" style="display: none; margin: 0 auto;">Load More Posts</button>
+      </div>
+    </main>
+
+    <!-- Right Sidebar (Widgets) -->
+    <aside class="right-sidebar">
+      <!-- Search Widget -->
+      <div class="search-widget">
+        <form onsubmit="event.preventDefault(); window.location.href='explore.html?q=' + encodeURIComponent(document.getElementById('sidebar-search-input').value);">
+          <div class="search-input-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search creators & topics...">
+          </div>
+        </form>
+      </div>
+
+      <!-- Suggested Creators Widget -->
+      <div class="widget-card">
+        <h3 class="widget-title">
+          <span>Who to follow</span>
+          <a href="explore.html" style="font-size: 12px; color: var(--accent-primary); text-decoration: none;">View all</a>
+        </h3>
+        <div class="suggested-users-list" id="suggested-users-container">
+          <!-- Rendered dynamically by Feed.loadSuggestedUsers() -->
+        </div>
+      </div>
+
+      <!-- Trending Hashtags Widget -->
+      <div class="widget-card">
+        <h3 class="widget-title">Trending Topics</h3>
+        <div class="trending-list">
+          <a href="explore.html?tag=technology" class="trending-item">
+            <span class="trending-category">Technology · Trending</span>
+            <span class="trending-tag">#WebDevelopment</span>
+            <span class="trending-count">24.5k posts</span>
+          </a>
+          <a href="explore.html?tag=internship" class="trending-item">
+            <span class="trending-category">Careers · Trending</span>
+            <span class="trending-tag">#Internship2026</span>
+            <span class="trending-count">18.2k posts</span>
+          </a>
+          <a href="explore.html?tag=javascript" class="trending-item">
+            <span class="trending-category">Coding · Trending</span>
+            <span class="trending-tag">#FullStack</span>
+            <span class="trending-count">15.9k posts</span>
+          </a>
+          <a href="explore.html?tag=design" class="trending-item">
+            <span class="trending-category">Design · Trending</span>
+            <span class="trending-tag">#UIUXDesign</span>
+            <span class="trending-count">11.4k posts</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav">
+    <a href="index.html" class="mobile-nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="explore.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Explore</span>
+    </a>
+    <a href="javascript:void(0)" onclick="if(!Auth.isAuthenticated()){window.location.href='login.html';}else{UI.openModal('create-post-modal');}" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      <span>Post</span>
+    </a>
+    <a href="#" class="mobile-nav-item nav-profile-link" onclick="if(!Auth.isAuthenticated()){window.location.href='login.html';return false;}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <!-- Create Post Modal Dialog -->
+  <div class="modal-backdrop" id="create-post-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Create New Post</h3>
+        <button class="btn-icon" onclick="UI.closeModal('create-post-modal')">✕</button>
+      </div>
+      <form onsubmit="Feed.handleCreatePost(event)">
+        <div class="modal-body">
+          <textarea id="modal-create-post-text" class="create-post-textarea" placeholder="Share your insights..." rows="4" style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 12px;"></textarea>
+          <div style="margin-top: 14px; display: flex; gap: 10px;">
+            <label class="media-attach-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>Image</span>
+              <input type="file" id="modal-post-image-input" accept="image/*" style="display: none;">
+            </label>
+
+            <label class="media-attach-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              <span>Video</span>
+              <input type="file" id="modal-post-video-input" accept="video/mp4,video/webm,video/ogg,video/quicktime" style="display: none;">
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="UI.closeModal('create-post-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Post Modal Dialog -->
+  <div class="modal-backdrop" id="edit-post-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Post</h3>
+        <button class="btn-icon" onclick="UI.closeModal('edit-post-modal')">✕</button>
+      </div>
+      <form onsubmit="Feed.handleEditPost(event)">
+        <input type="hidden" id="edit-post-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Post Content</label>
+            <textarea id="edit-post-content" class="create-post-textarea" rows="4" style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 12px;" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="UI.closeModal('edit-post-modal')">Cancel</button>
+          <button type="submit" id="btn-save-post-edit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/feed.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Feed.init();
+    });
+  </script>
+</body>
+</html>

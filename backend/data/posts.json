@@ -1,0 +1,53 @@
+[
+  {
+    "_id": "6a894cfd247f4535432b794f",
+    "author": "6a894ce91a1c6bc4fb7aee97",
+    "content": "Hello Nexus! First post #launch #social",
+    "media": "",
+    "mediaType": "none",
+    "image": "",
+    "likes": [],
+    "commentsCount": 0,
+    "createdAt": "2026-08-22T07:17:17.718Z"
+  },
+  {
+    "_id": "651000000000000000000001",
+    "author": "650000000000000000000001",
+    "content": "Excited to announce our new internship project platform #Nexus! Built with Node.js, Express, MongoDB, and modern glassmorphism. What do you think? 🚀 #FullStack #WebDevelopment",
+    "media": "",
+    "mediaType": "none",
+    "image": "",
+    "likes": [
+      "650000000000000000000002"
+    ],
+    "commentsCount": 1,
+    "createdAt": "2026-08-22T04:15:27.966Z"
+  },
+  {
+    "_id": "651000000000000000000002",
+    "author": "650000000000000000000002",
+    "content": "Design tip of the day: Combine subtle background glows with glassmorphic cards for that sleek premium dark mode aesthetic! ✨ #UIUXDesign #Design #WebDev",
+    "media": "",
+    "mediaType": "none",
+    "image": "",
+    "likes": [
+      "650000000000000000000001",
+      "650000000000000000000003"
+    ],
+    "commentsCount": 0,
+    "createdAt": "2026-08-22T01:15:27.966Z"
+  },
+  {
+    "_id": "651000000000000000000003",
+    "author": "650000000000000000000003",
+    "content": "JavaScript remains the most in-demand language for full-stack engineering in 2026. Keep building real projects! #JavaScript #Internship2026 #Coding",
+    "media": "",
+    "mediaType": "none",
+    "image": "",
+    "likes": [
+      "650000000000000000000001"
+    ],
+    "commentsCount": 0,
+    "createdAt": "2026-08-21T19:15:27.966Z"
+  }
+]

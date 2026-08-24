@@ -1,0 +1,61 @@
+[
+  {
+    "_id": "6a894ce91a1c6bc4fb7aee97",
+    "name": "Raj Gupta",
+    "username": "gupta",
+    "email": "rajgupta16064@gmail.com",
+    "password": "$2a$10$HI2IjW2ByUSYVWqyQxe7z.nZq3j8u55ThlL8fDV64BeAp.WfN35s.",
+    "profileImage": "",
+    "bio": "",
+    "followers": [],
+    "following": [],
+    "createdAt": "2026-08-22T07:16:57.394Z"
+  },
+  {
+    "_id": "650000000000000000000001",
+    "name": "Sarah Connor",
+    "username": "sarah_dev",
+    "email": "sarah@example.com",
+    "password": "$2a$10$iU9P7RP4JEjtkyzRvnKcVevPyGYwbHpXz6EZuaBVMWuOtZjLHIFEe",
+    "profileImage": "",
+    "bio": "Senior Full-Stack Engineer & Open Source Enthusiast 🚀 Building modern web apps.",
+    "followers": [
+      "650000000000000000000002"
+    ],
+    "following": [
+      "650000000000000000000002"
+    ],
+    "createdAt": "2026-08-17T07:15:27.963Z"
+  },
+  {
+    "_id": "650000000000000000000002",
+    "name": "Alex Rivera",
+    "username": "alex_r",
+    "email": "alex@example.com",
+    "password": "$2a$10$iU9P7RP4JEjtkyzRvnKcVevPyGYwbHpXz6EZuaBVMWuOtZjLHIFEe",
+    "profileImage": "",
+    "bio": "UI/UX Designer & Creative Technologist. Crafting glassmorphic interfaces ✨",
+    "followers": [
+      "650000000000000000000001"
+    ],
+    "following": [
+      "650000000000000000000001"
+    ],
+    "createdAt": "2026-08-12T07:15:27.964Z"
+  },
+  {
+    "_id": "650000000000000000000003",
+    "name": "Tech Insights",
+    "username": "techinsights",
+    "email": "tech@example.com",
+    "password": "$2a$10$iU9P7RP4JEjtkyzRvnKcVevPyGYwbHpXz6EZuaBVMWuOtZjLHIFEe",
+    "profileImage": "",
+    "bio": "Daily updates on AI, Web3, FullStack development, and Tech Careers 🌐",
+    "followers": [
+      "650000000000000000000001",
+      "650000000000000000000002"
+    ],
+    "following": [],
+    "createdAt": "2026-08-02T07:15:27.964Z"
+  }
+]

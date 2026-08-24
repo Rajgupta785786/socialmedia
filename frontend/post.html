@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post Thread — Nexus</title>
+  <meta name="description" content="View post discussion and comments on Nexus.">
+  
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="ambient-glow">
+    <div class="glow-blob glow-1"></div>
+    <div class="glow-blob glow-2"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Left Navigation Sidebar -->
+    <aside class="left-sidebar">
+      <div>
+        <a href="index.html" class="brand-logo">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <span class="brand-name">Nexus</span>
+        </a>
+
+        <ul class="nav-links">
+          <li class="nav-item">
+            <a href="index.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="explore.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>Explore</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-profile-link" onclick="if(!Auth.isAuthenticated()){window.location.href='login.html';return false;}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="javascript:void(0)" onclick="UI.toggleTheme()" class="theme-toggle-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <span>Switch Theme</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div id="sidebar-user-badge" class="user-menu-badge"></div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="main-header">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <button class="btn-icon" onclick="window.history.back()" title="Go Back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <h1>Discussion</h1>
+        </div>
+      </header>
+
+      <div id="post-detail-container">
+        <!-- Rendered by PostDetail.loadPost() -->
+      </div>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="right-sidebar">
+      <div class="widget-card">
+        <h3 class="widget-title">Who to follow</h3>
+        <div class="suggested-users-list" id="suggested-users-container"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <nav class="mobile-bottom-nav">
+    <a href="index.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="explore.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Explore</span>
+    </a>
+    <a href="#" class="mobile-nav-item nav-profile-link" onclick="if(!Auth.isAuthenticated()){window.location.href='login.html';return false;}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <!-- Edit Post Modal Dialog -->
+  <div class="modal-backdrop" id="edit-post-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Post</h3>
+        <button class="btn-icon" onclick="UI.closeModal('edit-post-modal')">✕</button>
+      </div>
+      <form onsubmit="Feed.handleEditPost(event)">
+        <input type="hidden" id="edit-post-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Post Content</label>
+            <textarea id="edit-post-content" class="create-post-textarea" rows="4" style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 12px;" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="UI.closeModal('edit-post-modal')">Cancel</button>
+          <button type="submit" id="btn-save-post-edit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/feed.js"></script>
+  <script src="js/post.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      PostDetail.init();
+    });
+  </script>
+</body>
+</html>

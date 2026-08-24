@@ -1,0 +1,29 @@
+{
+  "name": "nexus-social-media",
+  "version": "1.0.0",
+  "description": "Full-Stack Social Media Platform built with Node.js, Express, MongoDB, and Vanilla JavaScript",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js"
+  },
+  "keywords": [
+    "social-media",
+    "express",
+    "mongodb",
+    "fullstack",
+    "javascript"
+  ],
+  "author": "Raj Gupta",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1"
+  }
+}
